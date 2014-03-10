@@ -1,0 +1,3 @@
+iRODS supports PAM authentication, which is supported in Jargon.  In order to set PAM up, the server must first be configured. This includes the setting up of a server SSL public/private key pair.  This can be from a certificate agency, such as Verisign, or it can be a self signed certificate.
+
+Note that the iRDOS manual has a good section on PAM setup, this can be [(obtained from RENCIs iRODS Cosortium site)](http://e-irods.org/).
