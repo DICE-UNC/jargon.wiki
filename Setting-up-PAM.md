@@ -55,3 +55,8 @@ Where you should see a cacerts file. It should go something like this (the keyst
 `Certificate was added to keystore`
 
 
+Setting up and running PAM tests
+
+Per the docs on [[Setting up unit tests]], one can edit the settings.xml to configure PAM testing.  This includes setting 
+
+<test.option.pam>true</test.option.pam>
