@@ -59,9 +59,27 @@ Setting up and running PAM tests
 
 Per the docs on [[Setting up unit tests]], one can edit the settings.xml to configure PAM testing.  This includes setting 
 
-<test.option.pam>true</test.option.pam>
-<jargon.test.pam.user>pam</jargon.test.pam.user>
-<jargon.test.pam.password>pam</jargon.test.pam.password>
+`<test.option.pam>true</test.option.pam>`
+`<jargon.test.pam.user>pam</jargon.test.pam.user>`
+`<jargon.test.pam.password>pam</jargon.test.pam.password>`
+
+**Tips and Gotchas**
+
+Try to run PamAuthCheck, which is in the server/bin directory. Of course you need an Unix user set up, and you need to use iasmin to add the user (with no password) in iRODS.
+
+It should look like this...
+
+`-bash-4.1$ pwd`
+`/var/lib/irods/iRODS/server/bin`
+`-bash-4.1$ ./PamAuthCheck pam`
+`pam`
+`Authenticated`
+
+
+
+
+
+
 
 
 
