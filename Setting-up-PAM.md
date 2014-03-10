@@ -70,11 +70,19 @@ Try to run PamAuthCheck, which is in the server/bin directory. Of course you nee
 It should look like this...
 
 `-bash-4.1$ pwd`
+
 `/var/lib/irods/iRODS/server/bin`
+
 `-bash-4.1$ ./PamAuthCheck pam`
+
 `pam`
+
 `Authenticated`
 
+
+If PamAuthCheck doesn't work, it won't work though Jargon!
+
+One thing I ran into was not having irods in the pam.d files (for Centos6).  See these [docs on adding an irods entry in pam.d](http://www.centos.org/docs/2/rhl-rg-en-7.2/s1-pam-config-files.html)
 
 
 
