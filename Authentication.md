@@ -2,16 +2,11 @@ Note - needs update
 
 Jargon authentication allows the use of the following authentication methods:
 
+* Standard iRODS challenge/response, using iRODS passwords
+* PAM authentication, which securely passes credentials to iRODS for PAM authentication by the iRODS server
+* Globus GSI certificate based authentication
  
-
-Standard iRODS challenge/response, using iRODS passwords
-PAM authentication, which securely passes credentials to iRODS for PAM authentication by the iRODS server
-Globus GSI certificate based authentication
- 
-
-IRODS Accounts
-
- 
+### IRODS Accounts
 
 The Jargon IRODSAccount object, in the org.irods.jargon.core.connection.* package, represents the principal that is attempting to log in to the iRODS system.   The IRODSAccount, and subclasses, such as GSIIRODSAccount, describe connection and authentication information.  This includes host, port, zone, and user credentials.  IRODSAccount classes also allow definition of default storage resource, and other information.
 
@@ -19,11 +14,7 @@ It is important to note that the authentication process may augement the content
 
 Please see the documentation on connections for information on how the IRODSAccount information is used to define and manage connections to iRODS.
 
- 
-
-AuthSchemes in IRODS Account
-
- 
+### AuthSchemes in IRODS Account
 
 The IRODSAccount is the primary object to contain connection information.  This is used for standard and PAM authentication, where the user name and password are provided as text, with the AuthScheme set to the appropriate authentication type.  
 
@@ -33,11 +24,7 @@ The GSIIRODSAccount is used for Globus GSI authentication using a pre-generated 
 
 The AuthScheme in the IRODSAccount object is used by the IRODSSession object to create an authentication mechanism module.  This module is then used to complete the handshake and authentication process.  It is important to set the AuthScheme to the expected value.
 
- 
-
-The Authentication Process
-
- 
+### The Authentication Process
 
 Note, as in the connections section, that Jargon manages iRODS connections using a ThreadLocal.  This is a convenience, it helps simplify API usage, and it helps segregate operations when multiple threads are involved.  This is due to the stateful nature of the iRODS protocol.  The IRODSAccount object is used as the 'key' for the connection cache.
 
@@ -45,55 +32,53 @@ Interactions with Jargon are primarily through Access Objects and java.io.* iROD
 
 For purposes of client interfaces, a specific authentication method is available in IRODSAccessObjectFactory
 
- 
 
-**
+`**`
+  `* Cause an <code>IRODSAccount</code> to be authenticated, and return and`
 
-  * Cause an <code>IRODSAccount</code> to be authenticated, and return and
+  `* <code>AuthResponse</code> augmented with information about the principal.`
 
-  * <code>AuthResponse</code> augmented with information about the principal.
+  `* <p/>`
 
-  * <p/>
+  `* Note that the account information is actually cached in a thread local by`
 
-  * Note that the account information is actually cached in a thread local by
+  `* the <code>IRODSSession</code>, so this method will return the cached`
 
-  * the <code>IRODSSession</code>, so this method will return the cached
+  `* response if already authenticated. If not cached, this method causes an`
 
-  * response if already authenticated. If not cached, this method causes an
+  `* authentication process.`
 
-  * authentication process.
+  `* `
 
-  * 
+  `* @param irodsAccount`
 
-  * @param irodsAccount
+  `*            {@IRODSAccount} with the authenticating`
 
-  *            {@IRODSAccount} with the authenticating
+  `*            principal`
 
-  *            principal
+  `* @return {@link AuthResponse} containing information about the`
 
-  * @return {@link AuthResponse} containing information about the
+  `*         authenticated principal. Note that the authentication process may`
 
-  *         authenticated principal. Note that the authentication process may
+  `*         cause the authenticating <code>IRODSAccount</code> to be altered`
 
-  *         cause the authenticating <code>IRODSAccount</code> to be altered
+  `*         or augmented. The resulting account that can be cached and`
 
-  *         or augmented. The resulting account that can be cached and
+  `*         re-used by applications will be in the authenticated account.`
 
-  *         re-used by applications will be in the authenticated account.
+  `* @throws AuthenticationException`
 
-  * @throws AuthenticationException
+  `*             If the principal cannot be authenticated. This will be thrown`
 
-  *             If the principal cannot be authenticated. This will be thrown
+  `*             on initial authentication`
 
-  *             on initial authentication
+  `* @throws JargonException`
 
-  * @throws JargonException
+  `*/`
 
-  */
+ `AuthResponse authenticateIRODSAccount(IRODSAccount irodsAccount)`
 
- AuthResponse authenticateIRODSAccount(IRODSAccount irodsAccount)
-
-   throws AuthenticationException, JargonException;
+   `throws AuthenticationException, JargonException;`
 
 
  
@@ -103,82 +88,78 @@ Note that this method will authenticate the IRODSAccount, and then return back a
 Here is a (grails) example of a login process, using the AuthResponse object to store the authenticated IRODS account in the HTTPSession:
 
  
- 
+` `
 
- irodsAccount = IRODSAccount.instance(
+ `irodsAccount = IRODSAccount.instance(`
 
-     loginCommand.host,
+     `loginCommand.host,`
 
-     loginCommand.port,
+     `loginCommand.port,`
 
-     userName,
+     `userName,`
 
-     password,
+     `password,`
 
-     "",
+     `"",`
 
-     loginCommand.zone,
+     `loginCommand.zone,`
 
-     resource)
+     `resource)`
 
-  }
-
-
-
-
-  log.info("login mode: ${loginCommand.authMethod}")
+  `}`
 
 
 
 
-  if (loginCommand.authMethod == "Standard") {
-
-   irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.STANDARD
-
-  } else if (loginCommand.authMethod == "PAM") {
-
-   irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.PAM
-
-  } else {
-
-   log.error("authentication scheme invalid", e)
-
-   response.sendError(500,e.message)
-
-   return
-
-  }
+  `log.info("login mode: ${loginCommand.authMethod}")`
 
 
 
 
-  log.info("built irodsAccount:${irodsAccount}")
+  `if (loginCommand.authMethod == "Standard") {`
 
-  AuthResponse authResponse
+   `irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.STANDARD`
 
-  try {
+  `} else if (loginCommand.authMethod == "PAM") {`
 
-   authResponse = irodsAccessObjectFactory.authenticateIRODSAccount(irodsAccount)
+   `irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.PAM`
 
-  } catch (JargonException e) {
+  `} else {`
 
-     ... error handling.....
+   `log.error("authentication scheme invalid", e)`
 
-  }
+   `response.sendError(500,e.message)`
 
-  // storing the augmented account in HTTP session for re-login
+   `return`
 
-  session["SPRING_SECURITY_CONTEXT"] = authResponse.authenticatedIRODSAccount
-
-  redirect(controller:"home")
-
- }
+  `}`
 
 
 
-GSI Authentication
 
- 
+  `log.info("built irodsAccount:${irodsAccount}")`
+
+  `AuthResponse authResponse`
+
+  `try {`
+
+   `authResponse = irodsAccessObjectFactory.authenticateIRODSAccount(irodsAccount)`
+
+  `} catch (JargonException e) {`
+
+     `... error handling.....`
+
+  `}`
+
+  `// storing the augmented account in HTTP session for re-login`
+
+  `session["SPRING_SECURITY_CONTEXT"] = authResponse.authenticatedIRODSAccount`
+
+  `redirect(controller:"home")`
+
+ `}`
+
+### GSI Authentication
 
 Globus GSI Authentication is accomplished using the GSIIRODSAccount, which is a sub-class of IRODSAccount.  The GSIIRODSAccount requires a GSSCredential object that contains a proxy certificate.  The creation of this certificate is external to Jargon, and can be accomplished using the Globus toolkit or JGlobus Java library.
 
