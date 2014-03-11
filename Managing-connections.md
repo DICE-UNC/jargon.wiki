@@ -55,11 +55,11 @@ Once an IRODSFileSystem object is created, methods are used to obtain connected 
 
 The steps to connecting to iRODS and accessing services are:
 
-1. Create an IRODSFileSystem as a shared object:
+**Create an IRODSFileSystem as a shared object:**
 
  IRODSFileSystem irodsFileSystem = IRODSFileSystem.instance();
 
-2. Create the appropriate Access Object:
+**Create the appropriate Access Object:**
 
 Note that an appropriate IRODSAccount object with host and user information is required to get an Access Object.  In this example, we're getting an access object to transfer some data via a put or get using a unit testing helper method.
 
@@ -68,7 +68,7 @@ Note that an appropriate IRODSAccount object with host and user information is r
 `DataTransferOperations dataTransferOperations = irodsFileSystem.getIRODSAccessObjectFactory().getDataTransferOperations(irodsAccount);`
  
 
-3. Use a method on an Access Object:
+**Use a method on an Access Object:**
 
 In this case, we are doing a file 'put' operation.  Note that no connection code, or protocol handling code, is required.  In this example, the put operation specifies the source and target files as java.io.File objects.  This shows the creation of an IRODSFile object using the IRODSFileFactory.
 
@@ -86,7 +86,7 @@ In this case, we are doing a file 'put' operation.  Note that no connection code
 
 Note that the put operation has extra parameters that can do things like control details of the transfer, and specify a listener to receive status callbacks and file transfer progress.  In this example, they are ignored and set to null.
 
-4. Close the connections
+**Close the connections**
 
 Note that there are various close methods to close all connections, or connections to a specific grid.  In this case we are closing any connections open in this Thread.  The connection is returned to the IRODSProtocolManager, which will do the actual close, or could return it to a pool, etc.
 
