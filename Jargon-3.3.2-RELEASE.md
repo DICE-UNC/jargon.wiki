@@ -29,6 +29,8 @@ This downloads Jargon, ready to build with Maven, by going into the top-level Ja
 
 We have you skip tests because all of the Jargon library tests use a real sandbox iRODS.  If you want to run the tests, check out these instructions [here](https://github.com/DICE-UNC/jargon/wiki/Setting-up-unit-tests), and you can remove the -D switch.
 
+### Configuring Maven
+
 If you want to get Jargon from Maven, use the following repositories:
 
 
