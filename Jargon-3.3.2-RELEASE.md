@@ -31,46 +31,44 @@ We have you skip tests because all of the Jargon library tests use a real sandbo
 
 If you want to get Jargon from Maven, use the following repositories:
 
-`
 
-<repository>
-			<id>dice.repository snaps</id>
-			<name>dice.repository.snapshots</name>
-			<url>https://raw.github.com/DICE-UNC/DICE-Maven/master/snapshots</url>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-				<updatePolicy>always</updatePolicy>
-				<checksumPolicy>warn</checksumPolicy>
-			</snapshots>
-		</repository>
-		<repository>
-			<id>dice.repository</id>
-			<name>dice.repository</name>
-			<url>https://raw.github.com/DICE-UNC/DICE-Maven/master/releases</url>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-				<updatePolicy>always</updatePolicy>
-				<checksumPolicy>warn</checksumPolicy>
-			</snapshots>
-		</repository>
+`<repository>`
+			`<id>dice.repository snaps</id>`
+			`<name>dice.repository.snapshots</name>`
+			`<url>https://raw.github.com/DICE-UNC/DICE-Maven/master/snapshots</url>`
+			`<releases>`
+				`<enabled>true</enabled>`
+			`</releases>`
+			`<snapshots>`
+				`<enabled>true</enabled>`
+				`<updatePolicy>always</updatePolicy>`
+				`<checksumPolicy>warn</checksumPolicy>`
+			`</snapshots>`
+		`</repository>`
+		`<repository>`
+			`<id>dice.repository</id>`
+			`<name>dice.repository</name>`
+			`<url>https://raw.github.com/DICE-UNC/DICE-Maven/master/releases</url>`
+			`<releases>`
+				`<enabled>true</enabled>`
+			`</releases>`
+			`<snapshots>`
+				`<enabled>true</enabled>`
+				`<updatePolicy>always</updatePolicy>`
+				`<checksumPolicy>warn</checksumPolicy>`
+			`</snapshots>`
+		`</repository>`
 
-`
+
 
 
 Then you can add a dependency on jargon (or any other jargon lib)
 
-`
 
-<dependency>
-	<groupId>org.irods.jargon</groupId>
-	<artifactId>jargon-core</artifactId>
-	<version>3.3.2-RELEASE</version>
-</dependency>
 
-`
+`<dependency>`
+	`<groupId>org.irods.jargon</groupId>`
+	`<artifactId>jargon-core</artifactId>`
+	`<version>3.3.2-RELEASE</version>`
+`</dependency>`
+
