@@ -12,6 +12,12 @@ This would be run in the directory of your JavaVM, usually under your JVM instal
 
 jre/lib/security
 
+
+_Mac tip:  I found for jdk1.7 on Mac you can find Java in something like:_
+
+_/Library/Java/JavaVirtualMachines/jdk1.7.0_51.jdk/Contents/Home_
+
+
 Where you should see a cacerts file. It should go something like this (the keystore password is usually changeit by default):
 
 `[root@eirods security]# sudo keytool -import -keystore cacerts -file /var/lib/irods/iRODS/server/config/certs/server.crt`
