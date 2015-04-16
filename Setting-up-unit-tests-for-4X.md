@@ -54,6 +54,13 @@ drwxrwxr-x.  2 irods irods 4096 Apr 16 15:01 Vault2
 -bash-4.1$
 
 
+### Run the test setup scripts in jargon-core
+
+Jargon has a test scripts subdirectory with a testsetup-consortium.sh file, as shown (here) [https://github.com/DICE-UNC/jargon/blob/master/jargon-core/test-scripts/testsetup-consortium.sh]
+
+Note that the users and especially the resources need to be configured 
+
+
 
 
 
