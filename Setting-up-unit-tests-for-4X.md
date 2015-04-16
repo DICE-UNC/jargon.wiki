@@ -61,6 +61,21 @@ Jargon has a test scripts subdirectory with a testsetup-consortium.sh file, as s
 Note that the users and especially the resources need to be configured 
 
 
+### Configure your settings.xml file in your local home directory
+
+Configure settings.xml to map to the iRODS grid you just configured. This will be used by the maven pom.xml to generate a testing.properties file in your jargon test/resources directory on install.
+
+A sample settings.xml file is available ((here)) [https://github.com/DICE-UNC/jargon/blob/master/jargon-core/test-scripts/sample-maven-settings.xml]
+
+### run maven
+
+Run mvn install to update the testing.properties by pulling in the settings you put into settings.xml.  You are now ready to run tests.
+
+
+
+
+
+
 
 
 
