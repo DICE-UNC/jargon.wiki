@@ -32,53 +32,33 @@ Interactions with Jargon are primarily through Access Objects and java.io.* iROD
 
 For purposes of client interfaces, a specific authentication method is available in IRODSAccessObjectFactory
 
+```java
+/*
+ * Cause an <code>IRODSAccount</code> to be authenticated, and return and
+ * <code>AuthResponse</code> augmented with information about the principal.
+ * <p/>
+ * Note that the account information is actually cached in a thread local by
+ * the <code>IRODSSession</code>, so this method will return the cached
+ * response if already authenticated. If not cached, this method causes an
+ * authentication process.
+ * 
+ * @param irodsAccount
+ *         {@IRODSAccount} with the authenticating
+ *         principal
+ * @return {@link AuthResponse} containing information about the
+ *         authenticated principal. Note that the authentication process may
+ *         cause the authenticating <code>IRODSAccount</code> to be altered
+ *         or augmented. The resulting account that can be cached and
+ *         re-used by applications will be in the authenticated account.
+ * @throws AuthenticationException
+ *         If the principal cannot be authenticated. This will be thrown
+ *         on initial authentication
+ * @throws JargonException
+ */
 
-`**`
-  `* Cause an <code>IRODSAccount</code> to be authenticated, and return and`
-
-  `* <code>AuthResponse</code> augmented with information about the principal.`
-
-  `* <p/>`
-
-  `* Note that the account information is actually cached in a thread local by`
-
-  `* the <code>IRODSSession</code>, so this method will return the cached`
-
-  `* response if already authenticated. If not cached, this method causes an`
-
-  `* authentication process.`
-
-  `* `
-
-  `* @param irodsAccount`
-
-  `*            {@IRODSAccount} with the authenticating`
-
-  `*            principal`
-
-  `* @return {@link AuthResponse} containing information about the`
-
-  `*         authenticated principal. Note that the authentication process may`
-
-  `*         cause the authenticating <code>IRODSAccount</code> to be altered`
-
-  `*         or augmented. The resulting account that can be cached and`
-
-  `*         re-used by applications will be in the authenticated account.`
-
-  `* @throws AuthenticationException`
-
-  `*             If the principal cannot be authenticated. This will be thrown`
-
-  `*             on initial authentication`
-
-  `* @throws JargonException`
-
-  `*/`
-
- `AuthResponse authenticateIRODSAccount(IRODSAccount irodsAccount)`
-
-   `throws AuthenticationException, JargonException;`
+AuthResponse authenticateIRODSAccount(IRODSAccount irodsAccount)
+    throws AuthenticationException, JargonException;
+```
 
 
  
@@ -88,76 +68,41 @@ Note that this method will authenticate the IRODSAccount, and then return back a
 Here is a (grails) example of a login process, using the AuthResponse object to store the authenticated IRODS account in the HTTPSession:
 
  
-` `
+```java
+irodsAccount = IRODSAccount.instance(
+    loginCommand.host,
+    loginCommand.port,
+    userName,
+    password,
+    "",
+    loginCommand.zone,
+    resource)
 
- `irodsAccount = IRODSAccount.instance(`
+log.info("login mode: ${loginCommand.authMethod}")
 
-     `loginCommand.host,`
+if (loginCommand.authMethod == "Standard") {
+    irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.STANDARD
+} else if (loginCommand.authMethod == "PAM") {
+    irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.PAM
+} else {
+    log.error("authentication scheme invalid", e)
+    response.sendError(500,e.message)
+    return
+}
 
-     `loginCommand.port,`
+log.info("built irodsAccount:${irodsAccount}")
+AuthResponse authResponse
+try {
+    authResponse = irodsAccessObjectFactory.authenticateIRODSAccount(irodsAccount)
+} catch (JargonException e) {
+    ... error handling ...
+}
 
-     `userName,`
+// storing the augmented account in HTTP session for re-login
 
-     `password,`
-
-     `"",`
-
-     `loginCommand.zone,`
-
-     `resource)`
-
-  `}`
-
-
-
-
-  `log.info("login mode: ${loginCommand.authMethod}")`
-
-
-
-
-  `if (loginCommand.authMethod == "Standard") {`
-
-   `irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.STANDARD`
-
-  `} else if (loginCommand.authMethod == "PAM") {`
-
-   `irodsAccount.authenticationScheme = IRODSAccount.AuthScheme.PAM`
-
-  `} else {`
-
-   `log.error("authentication scheme invalid", e)`
-
-   `response.sendError(500,e.message)`
-
-   `return`
-
-  `}`
-
-
-
-
-  `log.info("built irodsAccount:${irodsAccount}")`
-
-  `AuthResponse authResponse`
-
-  `try {`
-
-   `authResponse = irodsAccessObjectFactory.authenticateIRODSAccount(irodsAccount)`
-
-  `} catch (JargonException e) {`
-
-     `... error handling.....`
-
-  `}`
-
-  `// storing the augmented account in HTTP session for re-login`
-
-  `session["SPRING_SECURITY_CONTEXT"] = authResponse.authenticatedIRODSAccount`
-
-  `redirect(controller:"home")`
-
- `}`
+session["SPRING_SECURITY_CONTEXT"] = authResponse.authenticatedIRODSAccount
+redirect(controller:"home")
+```
 
 ### GSI Authentication
 
