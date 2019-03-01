@@ -7,6 +7,4 @@ Notes on development and use of Jargon
 * [[Setting up PAM]] - setting up Jargon with PAM, including setting up PAM unit tests
 
 
-setting up irods
-
-./packaging/build.sh -r icat postgres
+* [[Debugging Tips]] - Tips for working with iRODS when developing
